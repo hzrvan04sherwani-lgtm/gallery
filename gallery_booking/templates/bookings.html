@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if session.role == 'staff' %}All bookings{% else %}My bookings{% endif %}</h1>
+<table>
+<tr><th style="width:80px">Action</th><th>Visitor</th><th>Room</th><th>Time</th><th>Note</th></tr>
+{% for booking in bookings %}
+<tr>
+<td>
+{% if session.role == 'visitor' %}
+<form method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button>Cancel</button>
+</form>
+{% endif %}
+</td>
+<td>{{ booking.username }}</td>
+<td>{{ booking.room }}</td>
+<td>{{ booking.slot }}</td>
+<td>{{ booking.note }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5">No bookings.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

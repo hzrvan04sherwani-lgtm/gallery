@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gallery-booking
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gallery-booking
+  template:
+    metadata:
+      labels:
+        app: gallery-booking
+    spec:
+      containers:
+        - name: gallery-booking
+          image: gallery-booking:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: gallery-secrets

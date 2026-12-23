@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Book a visit</h1>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p>Room
+<select name="room_id">
+{% for room in rooms %}<option value="{{ room.id }}">{{ room.name }}</option>{% endfor %}
+</select></p>
+<p>Date <input type="date" name="day" required></p>
+<p>Time
+<select name="time">
+{% for slot in slots %}<option>{{ slot }}</option>{% endfor %}
+</select></p>
+<p>Note <input name="note" maxlength="100"></p>
+<button>Book</button>
+</form>
+{% endblock %}

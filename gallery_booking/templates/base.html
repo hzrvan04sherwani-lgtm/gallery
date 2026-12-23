@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery Visit Booking</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+nav { height: 40px; }
+nav a, nav form { display: inline; margin-right: 15px; }
+td, th { border: 1px solid gray; height: 40px; padding: 0 10px; text-align: left; }
+table { border-collapse: collapse; }
+</style>
+</head>
+<body>
+{% if session.username %}
+<nav>
+<a href="{{ url_for('bookings') }}">Bookings</a>
+{% if session.role == 'visitor' %}<a href="{{ url_for('book') }}">Book a visit</a>{% endif %}
+{% if session.role == 'staff' %}<a href="{{ url_for('rooms') }}">Rooms</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button>Log out {{ session.username }}</button>
+</form>
+</nav>
+{% endif %}
+{% for message in get_flashed_messages() %}<p><strong>{{ message }}</strong></p>{% endfor %}
+{% block content %}{% endblock %}
+</body>
+</html>

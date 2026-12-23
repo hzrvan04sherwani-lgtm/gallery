@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gallery Visit Booking</h1>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p>Username <input name="username" required></p>
+<p>Password <input name="password" type="password" required></p>
+<button>Log in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage rooms</h1>
+<table>
+<tr><th>Name</th><th>Capacity</th><th>Action</th></tr>
+{% for room in rooms %}
+<tr>
+<td>{{ room.name }}</td>
+<td>{{ room.capacity }}</td>
+<td>
+<form method="post" action="{{ url_for('delete_room', room_id=room.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button>Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+<h2>Add a room</h2>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p>Name <input name="name" required></p>
+<p>Capacity <input name="capacity" required></p>
+<button>Add</button>
+</form>
+{% endblock %}
