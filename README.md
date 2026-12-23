@@ -21,4 +21,3 @@ A small Flask app for the Secure Software Development module. It runs on http://
 
 ## Attack demos (only against your own copy)
 `python -m http.server 8000 --bind 127.0.0.1 --directory attacks`
-direct push test
